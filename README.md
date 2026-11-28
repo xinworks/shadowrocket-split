@@ -14,8 +14,11 @@ https://raw.githubusercontent.com/xinworks/ssconfig/main/sr.conf
   +-- 私网/本地地址
   |      -> 绕过代理
   |
-  +-- Tailscale 服务与 tailnet 设备
+  +-- Tailscale 公网服务（tailscale.com）
   |      -> DIRECT
+  |
+  +-- tailnet 设备域名和 IP 地址
+  |      -> TAILSCALE
   |
   +-- 加密相关域名
   |      -> 🪙 加密策略
@@ -53,7 +56,7 @@ https://raw.githubusercontent.com/xinworks/ssconfig/main/sr.conf
 规则按顺序匹配，先命中先使用：
 
 ```text
-1. Tailscale 服务与 tailnet 设备 -> DIRECT
+1. tailscale.com 公网服务 -> DIRECT；ts.net 设备域名和 tailnet 网段 -> TAILSCALE
 2. 加密相关服务 -> 🪙 加密策略
 3. OCBC / IBKR -> 🏦 金融策略
 4. TradingView / 老虎证券 / 富途 / 长桥 -> 📈 港股策略
@@ -122,7 +125,13 @@ https://raw.githubusercontent.com/xinworks/ssconfig/main/sr.conf
 
 ## 当前定向规则
 
-Tailscale 直连规则覆盖 `tailscale.com`、`ts.net` 及其子域名，以及设备网段 `100.64.0.0/10` 和 `fd7a:115c:a1e0::/48`。`*.ts.net` 交给系统 DNS 解析，以使用系统已配置的 MagicDNS。
+在 Shadowrocket 的「设置 → Tailscale」中启用内置隧道，并完成 tailnet 认证。访问设备时，可以使用完整的 MagicDNS 名称（如 `nas.example.ts.net`）或设备 IP。
+
+| 目标 | 策略 |
+| --- | --- |
+| `tailscale.com` 及其子域名（登录、控制服务、DERP 中继） | `DIRECT` |
+| `ts.net` 及其子域名 | `TAILSCALE`，设备名由内置 MagicDNS 解析 |
+| `100.64.0.0/10` 和 `fd7a:115c:a1e0::/48` | `TAILSCALE` |
 
 ```text
 加密策略:
