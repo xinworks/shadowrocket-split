@@ -14,6 +14,9 @@ https://raw.githubusercontent.com/xinworks/ssconfig/main/sr.conf
   +-- 私网/本地地址
   |      -> 绕过代理
   |
+  +-- Tailscale 服务与 tailnet 设备
+  |      -> DIRECT
+  |
   +-- 加密相关域名
   |      -> 🪙 加密策略
   |           默认: 🇯🇵 日本出口
@@ -50,12 +53,13 @@ https://raw.githubusercontent.com/xinworks/ssconfig/main/sr.conf
 规则按顺序匹配，先命中先使用：
 
 ```text
-1. 加密相关服务 -> 🪙 加密策略
-2. OCBC / IBKR -> 🏦 金融策略
-3. TradingView / 老虎证券 / 富途 / 长桥 -> 📈 港股策略
-4. 国内服务 / CN / Apple / Microsoft -> 🏠 国内服务
-5. 国际代理规则 -> 🌍 国际服务
-6. 其它所有 -> 🌐 默认出口
+1. Tailscale 服务与 tailnet 设备 -> DIRECT
+2. 加密相关服务 -> 🪙 加密策略
+3. OCBC / IBKR -> 🏦 金融策略
+4. TradingView / 老虎证券 / 富途 / 长桥 -> 📈 港股策略
+5. 国内服务 / CN / Apple / Microsoft -> 🏠 国内服务
+6. 国际代理规则 -> 🌍 国际服务
+7. 其它所有 -> 🌐 默认出口
 ```
 
 ## 策略组
@@ -117,6 +121,8 @@ https://raw.githubusercontent.com/xinworks/ssconfig/main/sr.conf
 ```
 
 ## 当前定向规则
+
+Tailscale 直连规则覆盖 `tailscale.com`、`ts.net` 及其子域名，以及设备网段 `100.64.0.0/10` 和 `fd7a:115c:a1e0::/48`。`*.ts.net` 交给系统 DNS 解析，以使用系统已配置的 MagicDNS。
 
 ```text
 加密策略:
