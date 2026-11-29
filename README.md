@@ -12,6 +12,8 @@ https://raw.githubusercontent.com/xinworks/ssconfig/main/sr.conf
 
 这些文件于 2026-11-29 从 `https://yfamilys.com/rule/` 下的同名文件导入。更新时请检查上游文件的差异，再提交到 `main` 下的 `rules/` 目录。客户端下次刷新规则集时会读取已提交的版本。
 
+GitHub（含订阅下载域名 `raw.githubusercontent.com`）、`copilot.microsoft.com`、`onedrive.live.com`、`tenor.com` 和 `crashlytics.com` 的国际分流规则写在 `sr.conf` 中，优先于国内规则集。
+
 ## 策略总览
 
 ```text
@@ -25,6 +27,9 @@ https://raw.githubusercontent.com/xinworks/ssconfig/main/sr.conf
   |
   +-- tailnet 设备域名和 IP 地址
   |      -> TAILSCALE
+  |
+  +-- GitHub、Copilot 网页、OneDrive 网页、Tenor 和 Crashlytics
+  |      -> 🌍 国际服务
   |
   +-- 加密相关域名
   |      -> 🪙 加密策略
@@ -63,12 +68,13 @@ https://raw.githubusercontent.com/xinworks/ssconfig/main/sr.conf
 
 ```text
 1. tailscale.com 公网服务 -> DIRECT；ts.net 设备域名和 tailnet 网段 -> TAILSCALE
-2. 加密相关服务 -> 🪙 加密策略
-3. OCBC / IBKR -> 🏦 金融策略
-4. TradingView / 老虎证券 / 富途 / 长桥 -> 📈 港股策略
-5. 国内服务 / CN / Apple / Microsoft -> 🏠 国内服务
-6. 国际代理规则 -> 🌍 国际服务
-7. 其它所有 -> 🌐 默认出口
+2. GitHub 与大陆访问受限的服务入口 -> 🌍 国际服务
+3. 加密相关服务 -> 🪙 加密策略
+4. OCBC / IBKR -> 🏦 金融策略
+5. TradingView / 老虎证券 / 富途 / 长桥 -> 📈 港股策略
+6. 国内服务 / CN / Apple / Microsoft -> 🏠 国内服务
+7. 国际代理规则 -> 🌍 国际服务
+8. 其它所有 -> 🌐 默认出口
 ```
 
 ## 策略组
