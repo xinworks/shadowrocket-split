@@ -3,16 +3,16 @@
 Shadowrocket 订阅配置：
 
 ```text
-https://raw.githubusercontent.com/xinworks/ssconfig/main/sr.conf
+https://raw.githubusercontent.com/xinworks/shadowrocket-split/main/shadowrocket.conf
 ```
 
 ## 规则集维护
 
-订阅从本仓库加载 Microsoft、Apple、ChinaMedia 和 ASN-CN 四份规则集，均指向国内服务。App Store 域名由 Apple 列表覆盖。[查看规则集](rules/)
+订阅从本仓库加载 Microsoft、Apple、ChinaMedia 和 ASN-CN 四份规则集，均指向国内服务。App Store 域名由 Apple 列表覆盖；Proxy、ProxyMedia、AppStore 三份旧清单已删除（域名流量由 FINAL 兜底走国际服务，Google 境内缓存 IP 段已抢救进主配置）。ASN-CN 已精简为核心运营商清单（36 条，逐条核对归属），长尾交由 GEOIP,CN 兜底。[查看规则集](rules/)
 
 这些文件于 2026-11-29 从 `https://yfamilys.com/rule/` 下的同名文件导入。更新时请检查上游文件的差异，再提交到 `main` 下的 `rules/` 目录。客户端下次刷新规则集时会读取已提交的版本。
 
-GitHub（含订阅下载域名 `raw.githubusercontent.com`）、`copilot.microsoft.com`、`onedrive.live.com`、`tenor.com` 和 `crashlytics.com` 的国际分流规则写在 `sr.conf` 中，优先于国内规则集。
+GitHub 核心域名后缀（含订阅下载域名 `raw.githubusercontent.com`）、`copilot.microsoft.com`、`onedrive.live.com`、`tenor.com` 和 `crashlytics.com` 的国际分流规则写在 `shadowrocket.conf` 中，优先于国内规则集；GitHub 附件与 Actions 存储等长尾主机不再逐个枚举，由 FINAL 兜底走国际服务。
 
 ## 业务策略组
 
