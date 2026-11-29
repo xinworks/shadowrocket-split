@@ -6,6 +6,12 @@ Shadowrocket 订阅配置：
 https://raw.githubusercontent.com/xinworks/ssconfig/main/sr.conf
 ```
 
+## 规则集维护
+
+订阅从本仓库的 [rules 目录](rules/) 加载全部七个规则集。国内服务使用 Microsoft、Apple、AppStore、ChinaMedia 和 ASN-CN，国际服务使用 ProxyMedia 和 Proxy。
+
+这些文件于 2026-11-29 从 `https://yfamilys.com/rule/` 下的同名文件导入。更新时请检查上游文件的差异，再提交到 `main` 下的 `rules/` 目录。客户端下次刷新规则集时会读取已提交的版本。
+
 ## 策略总览
 
 ```text
