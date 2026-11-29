@@ -8,11 +8,13 @@ https://raw.githubusercontent.com/xinworks/shadowrocket-split/main/shadowrocket.
 
 ## 规则集维护
 
-订阅从本仓库加载 Microsoft、Apple、ChinaMedia 和 ASN-CN 四份规则集，均指向国内服务。App Store 域名由 Apple 列表覆盖；Proxy、ProxyMedia、AppStore 三份旧清单已删除（域名流量由 FINAL 兜底走国际服务，Google 境内缓存 IP 段已抢救进主配置）。ASN-CN 已精简为核心运营商清单（36 条，逐条核对归属），长尾交由 GEOIP,CN 兜底。[查看规则集](rules/)
+订阅从本仓库加载五份规则集。港股金融清单由本仓库维护，收录券商、银行、行情服务的域名和富途 IP 段，默认走香港。[港股金融规则集](rules/HKFinance.list)
 
-这些文件于 2026-11-29 从 `https://yfamilys.com/rule/` 下的同名文件导入。更新时请检查上游文件的差异，再提交到 `main` 下的 `rules/` 目录。客户端下次刷新规则集时会读取已提交的版本。
+Microsoft、Apple、ChinaMedia 和 ASN-CN 四份清单均指向国内服务。App Store 域名由 Apple 列表覆盖。ASN-CN 包含 36 个核心运营商和互联网企业的 ASN，其余 IP 继续匹配 `GEOIP,CN` 和 `FINAL`。Google 境内缓存的 IP 例外保留在主配置中。[查看规则集](rules/)
 
-GitHub 核心域名后缀（含订阅下载域名 `raw.githubusercontent.com`）、`copilot.microsoft.com`、`onedrive.live.com`、`tenor.com` 和 `crashlytics.com` 的国际分流规则写在 `shadowrocket.conf` 中，优先于国内规则集；GitHub 附件与 Actions 存储等长尾主机不再逐个枚举，由 FINAL 兜底走国际服务。
+四份国内清单最初于 2026-11-29 从 `https://yfamilys.com/rule/` 下的同名文件导入。更新时请检查上游文件的差异，再提交到 `main` 下的 `rules/` 目录。客户端下次刷新规则集时会读取已提交的版本。
+
+GitHub 核心域名（含订阅下载域名 `raw.githubusercontent.com`）、`copilot.microsoft.com`、`onedrive.live.com`、`tenor.com` 和 `crashlytics.com` 优先走国际服务。主配置还精确匹配 22 个 GitHub Actions 存储和 Copilot 主机，避免它们被微软列表中的 `windows.net` 和 `azure.com` 后缀规则分到国内服务。
 
 ## 业务策略组
 
@@ -32,7 +34,7 @@ GitHub 核心域名后缀（含订阅下载域名 `raw.githubusercontent.com`）
 1. Tailscale 公网服务走 `DIRECT`，设备域名和 tailnet 网段走内置隧道。
 2. 加密服务走「加密策略」，券商、行情、OCBC 和 IBKR 的专用规则走「港股金融」。
 3. GitHub 及其他指定国际入口走「国际服务」。例如 `onedrive.live.com` 优先于微软列表中的 `live.com`。
-4. 明确指定的直连服务、四份外部规则集和 `GEOIP,CN` 走「国内服务」。
+4. 明确指定的直连服务、四份国内规则集和 `GEOIP,CN` 走「国内服务」。
 5. `FINAL,🌍 国际服务` 接管其余流量。
 
 ## 出口节点筛选
@@ -76,6 +78,6 @@ GitHub 核心域名后缀（含订阅下载域名 `raw.githubusercontent.com`）
 
 ## 维护原则
 
-- 特定服务的分流例外写在主配置中，排在可能覆盖它的通用规则之前。新增域名优先使用 `DOMAIN-SUFFIX`，减少关键词误匹配。
+- 港股金融规则统一写入 `rules/HKFinance.list`。主配置将专用规则排在可能覆盖它们的通用规则之前。新增域名优先使用 `DOMAIN-SUFFIX`，减少关键词误匹配。
 - 富途 / moomoo 保留社区 CIDR 和本地日志补充的地址，以覆盖直接连接 IP 的流量。共享网段可能同时匹配其他服务。
 - 地区节点池保留未标注倍率的节点。已标注倍率的节点须大于 1.5x 且低于 5x。
