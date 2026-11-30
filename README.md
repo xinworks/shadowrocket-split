@@ -8,13 +8,13 @@ https://raw.githubusercontent.com/xinworks/shadowrocket-split/main/shadowrocket.
 
 ## 规则集维护
 
-订阅从本仓库加载五份规则集。港股金融清单由本仓库维护，收录券商、银行、行情服务的域名和富途 IP 段，默认走香港。[港股金融规则集](rules/HKFinance.list)
+订阅从本仓库加载六份规则集。港股金融清单由本仓库维护，收录券商、银行、行情服务的域名和富途 IP 段，默认走香港。[港股金融规则集](rules/HKFinance.list)
 
 Microsoft、Apple、ChinaMedia 和 ASN-CN 四份清单均指向国内服务。App Store 域名由 Apple 列表覆盖。ASN-CN 包含 36 个核心运营商和互联网企业的 ASN，其余 IP 继续匹配 `GEOIP,CN` 和 `FINAL`。[查看规则集](rules/)
 
 四份国内清单最初于 2026-11-29 从 `https://yfamilys.com/rule/` 下的同名文件导入。更新时请检查上游文件的差异，再提交到 `main` 下的 `rules/` 目录。客户端下次刷新规则集时会读取已提交的版本。
 
-GitHub 核心域名（含订阅下载域名 `raw.githubusercontent.com`）、`copilot.microsoft.com`、`onedrive.live.com`、`tenor.com` 和 `crashlytics.com` 优先走国际服务。主配置还精确匹配 22 个 GitHub Actions 存储和 Copilot 主机，避免它们被微软列表中的 `windows.net` 和 `azure.com` 后缀规则分到国内服务。
+GitHub 核心域名（含订阅下载域名 `raw.githubusercontent.com`）、`copilot.microsoft.com`、`onedrive.live.com`、`tenor.com` 和 `crashlytics.com` 优先走国际服务。GitHub 规则集精确匹配 22 个 Actions 存储和 Copilot 主机，优先于微软列表中的 `windows.net` 和 `azure.com` 后缀规则，走国际服务。[GitHub 规则集](rules/GitHub.list)
 
 ## 业务策略组
 
