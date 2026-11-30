@@ -10,7 +10,7 @@ https://raw.githubusercontent.com/xinworks/shadowrocket-split/main/shadowrocket.
 
 订阅从本仓库加载五份规则集。港股金融清单由本仓库维护，收录券商、银行、行情服务的域名和富途 IP 段，默认走香港。[港股金融规则集](rules/HKFinance.list)
 
-Microsoft、Apple、ChinaMedia 和 ASN-CN 四份清单均指向国内服务。App Store 域名由 Apple 列表覆盖。ASN-CN 包含 36 个核心运营商和互联网企业的 ASN，其余 IP 继续匹配 `GEOIP,CN` 和 `FINAL`。Google 境内缓存的 IP 例外保留在主配置中。[查看规则集](rules/)
+Microsoft、Apple、ChinaMedia 和 ASN-CN 四份清单均指向国内服务。App Store 域名由 Apple 列表覆盖。ASN-CN 包含 36 个核心运营商和互联网企业的 ASN，其余 IP 继续匹配 `GEOIP,CN` 和 `FINAL`。[查看规则集](rules/)
 
 四份国内清单最初于 2026-11-29 从 `https://yfamilys.com/rule/` 下的同名文件导入。更新时请检查上游文件的差异，再提交到 `main` 下的 `rules/` 目录。客户端下次刷新规则集时会读取已提交的版本。
 
