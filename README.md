@@ -14,7 +14,7 @@ Microsoft、Apple、ChinaMedia 和 ASN-CN 四份清单均指向国内服务。Ap
 
 四份国内清单最初于 2026-11-29 从 `https://yfamilys.com/rule/` 下的同名文件导入。更新时请检查上游文件的差异，再提交到 `main` 下的 `rules/` 目录。客户端下次刷新规则集时会读取已提交的版本。
 
-GitHub 核心域名（含订阅下载域名 `raw.githubusercontent.com`）、`copilot.microsoft.com`、`onedrive.live.com`、`tenor.com` 和 `crashlytics.com` 优先走国际服务。GitHub 规则集精确匹配 22 个 Actions 存储和 Copilot 主机，优先于微软列表中的 `windows.net` 和 `azure.com` 后缀规则，走国际服务。[GitHub 规则集](rules/GitHub.list)
+国际服务例外清单收录 GitHub 核心域名、Actions 存储、Copilot、OneDrive 网页、Tenor 和 Crashlytics。这些规则在国内清单之前匹配。主配置单独指定下载主机 `raw.githubusercontent.com` 走国际服务，首次加载规则集时也能使用该出口。[国际服务例外清单](rules/InternationalOverrides.list)
 
 ## 业务策略组
 
