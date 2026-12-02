@@ -59,10 +59,10 @@ Microsoft、Apple、ChinaMedia 和 ASN-CN 四份清单均指向国内服务。Ap
   探测: 每 300 秒检测，3 秒超时
 
 🇭🇰 香港节点
-  类型: url-test
+  类型: fallback
   筛选: 香港 / HK / Hong Kong 等关键词
   倍率: 保留大于 1.5x 且低于 5x 的已标注节点
-  探测: 每 300 秒检测，3 秒超时，优先选择低延迟节点
+  探测: 每 300 秒检测，3 秒超时，按顺序选择首个可用节点
 ```
 
 ## Tailscale
